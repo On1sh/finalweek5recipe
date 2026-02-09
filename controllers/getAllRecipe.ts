@@ -1,10 +1,10 @@
 import { Request, Response } from "express";
 import mongoose from "mongoose";
+import receipeModel from "../models/receipe.model";
 
 const getAllReceipe = async (req: Request, res: Response) => {
-  const db = mongoose.connection.db;
-
-  const data = await db?.collection("receipe").find({}).toArray();
+  //get data from model
+ const data = await receipeModel.find({});
 
   res.status(200).json({
     status: "success",
